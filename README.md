@@ -132,7 +132,7 @@ pytest tests/ -v --cov=templates/python
 
 ## Usage Example
 
-Copy `templates/python/zero_trust_middleware.py` into your project (or run with `PYTHONPATH=templates/python`) and install `flask` (`pip install flask`) for the `@zero_trust_required` decorator:
+Copy `templates/python/zero_trust_middleware.py` into your project (or run from this repository with `PYTHONPATH=templates/python`) and install `flask` (`pip install flask`) for the `@zero_trust_required` decorator:
 
 ```python
 # Import Zero Trust middleware
