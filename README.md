@@ -94,9 +94,9 @@ Request → Verify Session → Check IP Binding → Check Timeout → Authorize 
 - `auth_manager.py` - Authentication, sessions, password policies (requires Python 3.9+ and `bcrypt`)
 - `audit_logger.py` - Structured audit logging
 - `zero_trust_middleware.py` - IP binding, continuous verification, session management (`@zero_trust_required` requires `flask`)
-- `cac_piv_handler.py` - CAC/PIV certificate authentication for DoD systems
+- `cac_piv_handler.py` - CAC/PIV certificate authentication for DoD systems (`@require_cac_auth` requires `flask`)
 
-The remaining modules use only the Python standard library.
+`security_utils.py` and `audit_logger.py` use only the Python standard library.
 
 ## Testing
 
