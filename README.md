@@ -91,12 +91,24 @@ Request → Verify Session → Check IP Binding → Check Timeout → Authorize 
 
 ### Python Security Modules
 - `security_utils.py` - Input validation, sanitization, rate limiting
-- `auth_manager.py` - Authentication, sessions, password policies
+- `auth_manager.py` - Authentication, sessions, password policies (requires Python 3.9+ and `bcrypt`)
 - `audit_logger.py` - Structured audit logging
-- `zero_trust_middleware.py` - IP binding, continuous verification, session management
-- `cac_piv_handler.py` - CAC/PIV certificate authentication for DoD systems
+- `zero_trust_middleware.py` - IP binding, continuous verification, session management (`@zero_trust_required` requires `flask`)
+- `cac_piv_handler.py` - CAC/PIV certificate authentication for DoD systems (`@require_cac_auth` requires `flask`)
+
+`security_utils.py` and `audit_logger.py` use only the Python standard library.
 
 ## Testing
+
+Requires Python 3.9+ with `venv` (on Debian/Ubuntu, install it first with `sudo apt-get update && sudo apt-get install -y python3-venv`).
+
+From the repository root, create a virtual environment and install the test dependencies (`pytest-cov` is required for the coverage command):
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install pytest pytest-cov
+```
 
 Run the compliance test suite:
 
@@ -119,6 +131,8 @@ pytest tests/ -v --cov=templates/python
 | `TestAuditLogging` | Security events are properly logged |
 
 ## Usage Example
+
+Copy `templates/python/zero_trust_middleware.py` into your project (or run from this repository with `PYTHONPATH=templates/python`) and install `flask` (`pip install flask`) for the `@zero_trust_required` decorator:
 
 ```python
 # Import Zero Trust middleware
