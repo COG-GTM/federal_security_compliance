@@ -105,8 +105,8 @@ Requires Python 3.9+ with `venv` (on Debian/Ubuntu, install it first with `sudo 
 From the repository root, create a virtual environment and install the test dependencies (`pytest-cov` is required for the coverage command):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv venv
+source venv/bin/activate
 pip install pytest pytest-cov
 ```
 
