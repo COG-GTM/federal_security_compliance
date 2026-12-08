@@ -321,6 +321,16 @@ Devin Cloud's FedRAMP High, IL4, IL5, and ITAR authorizations are in process. Wh
 
 ## Testing Zero Trust Implementation
 
+Requires Python 3.9+ with `venv` (on Debian/Ubuntu, install it first with `sudo apt-get update && sudo apt-get install -y python3-venv`).
+
+From the repository root, create a virtual environment and install the test dependencies (`pytest-cov` is required for the coverage command):
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install pytest pytest-cov
+```
+
 Run the test suite to verify Zero Trust controls:
 
 ```bash
